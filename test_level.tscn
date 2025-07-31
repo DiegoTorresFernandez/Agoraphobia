@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://sky0nl66ewy6"]
+
+[ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://player.tscn" id="1_1c2mv"]
+[ext_resource type="PackedScene" uid="uid://c7vd6kxp7xigp" path="res://camera.tscn" id="2_f7g2b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ptq8"]
+sky_top_color = Color(0.273873, 0.273873, 0.273873, 1)
+sky_horizon_color = Color(0.296673, 0.296673, 0.296673, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.296673, 0.296673, 0.296673, 1)
+
+[sub_resource type="Sky" id="Sky_sb12i"]
+sky_material = SubResource("ProceduralSkyMaterial_4ptq8")
+
+[sub_resource type="Environment" id="Environment_gbhdq"]
+background_mode = 2
+sky = SubResource("Sky_sb12i")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_y646j"]
+size = Vector2(25, 25)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1c2mv"]
+points = PackedVector3Array(-12.5, 0, -12.5, -12.5, 0, 12.5, 12.5, 0, -12.5, 12.5, 0, 12.5)
+
+[node name="TestLevel" type="Node3D"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+visible = false
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_gbhdq")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_y646j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_1c2mv")
+
+[node name="Player" parent="." instance=ExtResource("1_1c2mv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43098, 0)
+
+[node name="Camera" parent="." instance=ExtResource("2_f7g2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.93022, 3.89882, 3.43997)

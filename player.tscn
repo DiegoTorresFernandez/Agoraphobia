@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3 uid="uid://bcmvbkp0de60r"]
+
+[ext_resource type="Script" uid="uid://6ekvr8lnprlc" path="res://player_movement.gd" id="1_4flbx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh265"]
+albedo_color = Color(0, 0, 0, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4flbx"]
+material = SubResource("StandardMaterial3D_sh265")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i3pqv"]
+albedo_color = Color(0.450648, 0.450648, 0.450648, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hqtel"]
+material = SubResource("StandardMaterial3D_i3pqv")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_sweqy"]
+material = SubResource("StandardMaterial3D_i3pqv")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_4flbx")
+
+[node name="Player Model" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_4flbx")
+skeleton = NodePath("")
+
+[node name="Eyes" type="Node3D" parent="Player Model"]
+
+[node name="Eye" type="MeshInstance3D" parent="Player Model/Eyes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.255, 0.45, -0.45)
+mesh = SubResource("SphereMesh_hqtel")
+skeleton = NodePath("../../..")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Player Model/Eyes/Eye"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0656577)
+light_color = Color(0.470076, 0.470076, 0.470076, 1)
+light_energy = 0.25
+
+[node name="Eye2" type="MeshInstance3D" parent="Player Model/Eyes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, 0.45, -0.45)
+mesh = SubResource("SphereMesh_sweqy")
+skeleton = NodePath("../../..")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Player Model/Eyes/Eye2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0656577)
+light_color = Color(0.470076, 0.470076, 0.470076, 1)
+light_energy = 0.25
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_onrkg")
