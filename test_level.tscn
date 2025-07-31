@@ -15,6 +15,8 @@ sky_material = SubResource("ProceduralSkyMaterial_4ptq8")
 [sub_resource type="Environment" id="Environment_gbhdq"]
 background_mode = 2
 sky = SubResource("Sky_sb12i")
+ambient_light_source = 1
+ambient_light_energy = 0.1
 tonemap_mode = 2
 glow_enabled = true
 
