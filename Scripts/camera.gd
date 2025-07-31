@@ -9,7 +9,7 @@ extends Camera3D
 @onready var player = $"../Player"
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var player_position = player.global_position
 	var distance_to_player = player_position.distance_to(self.global_position)
 	

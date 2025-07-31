@@ -4,10 +4,9 @@ extends CharacterBody3D
 @export var GRAVITY_STRENGTH = 5
 
 @onready var player_model = $"Player Model"
-@onready var model_look_guide = $"Model Look Guide"
 @onready var camera = $"../Camera"
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	#Get Player Movement Inputs and Camera's orientation
 	var input_dir = Input.get_vector("LEFT", "RIGHT", "FORWARD", "BACKWARD")
 	var cam_basis = camera.global_transform.basis
@@ -25,6 +24,7 @@ func _process(delta: float) -> void:
 	#Apply velocity (Rigid as of now // use += instead for more realistic movement)
 	self.velocity = input_vector.normalized() * MOVEMENT_SPEED
 	#Update the playermodel rotation
-	player_model.look_at(self.global_position + input_vector)
+	if input_vector.length() > 0:
+		player_model.look_at(self.global_position + input_vector)
 	
 	move_and_slide()
