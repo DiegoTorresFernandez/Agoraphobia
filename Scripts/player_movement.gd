@@ -1,12 +1,17 @@
 extends CharacterBody3D
 
-@export var MOVEMENT_SPEED = 5
-@export var GRAVITY_STRENGTH = 5
+@export var MOVEMENT_SPEED := 5
+@export var GRAVITY_STRENGTH := 5
+@export var MODEL_ROTATION_SPEED := 1 #Seconds it will take to rotate
+@export var MODEL_ROTATION_TOLERANCE = 5 #Measured in degrees
 
 @onready var player_model = $"Player Model"
 @onready var camera = $"../Camera"
 
-func _process(_delta: float) -> void:
+var wish_direction := self.global_position + Vector3.FORWARD * 1000
+var MODEL_ROTATION_TIME := 0.0 #The time the model has been rotating
+
+func _process(delta: float) -> void:
 	#Get Player Movement Inputs and Camera's orientation
 	var input_dir = Input.get_vector("LEFT", "RIGHT", "FORWARD", "BACKWARD")
 	var cam_basis = camera.global_transform.basis
@@ -24,7 +29,44 @@ func _process(_delta: float) -> void:
 	#Apply velocity (Rigid as of now // use += instead for more realistic movement)
 	self.velocity = input_vector.normalized() * MOVEMENT_SPEED
 	#Update the playermodel rotation
-	if input_vector.length() > 0:
-		player_model.look_at(self.global_position + input_vector)
+	update_model_rotation(input_vector)
 	
 	move_and_slide()
+
+
+func update_model_rotation(input_vector: Vector3):
+	MODEL_ROTATION_TIME += get_process_delta_time() * MODEL_ROTATION_SPEED
+	
+	#if there is an input
+	if input_vector.length() > 0:
+		
+		#store current rotation
+		var current_rotation = player_model.rotation
+		
+		#get new and old wish rotations (in radians)
+		player_model.look_at(wish_direction)
+		var old_wish_rotation = player_model.rotation
+		player_model.look_at(self.global_position + input_vector)
+		var new_wish_rotation = player_model.rotation
+		
+		#reset the model's rotation
+		player_model.rotation = current_rotation
+		
+		#find the difference between the angles 
+		var difference = abs(new_wish_rotation.y - old_wish_rotation.y)
+		if difference >= deg_to_rad(MODEL_ROTATION_TOLERANCE):
+			#update the wish direction and reset the rotation time
+			wish_direction = self.global_position + input_vector
+			MODEL_ROTATION_TIME = 0
+	
+	#find the current and wish rotations of the model
+	var current_rotation = player_model.rotation.y
+	player_model.look_at(wish_direction)
+	var target_rotation = player_model.rotation.y
+	
+	#use linear interpolation to transition between the angles
+	player_model.rotation.y = lerp_angle(current_rotation, target_rotation, MODEL_ROTATION_TIME)
+	
+	#reset rotation time if it's over 1
+	if MODEL_ROTATION_TIME >= 1:
+		MODEL_ROTATION_TIME = 0
