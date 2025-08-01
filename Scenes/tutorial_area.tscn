@@ -1,36 +1,38 @@
-[gd_scene load_steps=7 format=3 uid="uid://cfxeicaj0sdps"]
+[gd_scene load_steps=5 format=3 uid="uid://xy4c6gxd8a0s"]
 
 [ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://Scenes/player.tscn" id="1_ns0op"]
 [ext_resource type="PackedScene" uid="uid://d0yw1kgif6x3j" path="res://old-sofa/source/Box001.fbx" id="3_vw1vs"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vw1vs"]
-sky_top_color = Color(0.0383972, 0.0383972, 0.0383972, 1)
-sky_horizon_color = Color(0.0415937, 0.0415937, 0.0415937, 1)
-ground_bottom_color = Color(0, 0, 0, 1)
-ground_horizon_color = Color(0.0415937, 0.0415937, 0.0415937, 1)
-
-[sub_resource type="Sky" id="Sky_tbbja"]
-sky_material = SubResource("ProceduralSkyMaterial_vw1vs")
-
-[sub_resource type="Environment" id="Environment_ynrri"]
-background_mode = 2
-sky = SubResource("Sky_tbbja")
-tonemap_mode = 2
-glow_enabled = true
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_ns0op"]
 size = Vector2(25, 25)
 
-[node name="Tutorial Area" type="Node3D"]
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ns0op"]
+data = PackedVector3Array(-0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_ynrri")
+[node name="Tutorial Area" type="Node3D"]
 
 [node name="Player" parent="." instance=ExtResource("1_ns0op")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.87507, 0, 0, 0, 1, 0, 0, 0, 1.73172, 0, 0, 0)
 mesh = SubResource("PlaneMesh_ns0op")
 
 [node name="Box001" parent="." instance=ExtResource("3_vw1vs")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 6)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -4.08782)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 10.7469, 0, 0, 0, 2, -7.44371, 1.07231, 1.37242)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D"]
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_ns0op")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 10.7469, 0, 0, 0, 2, 7.06603, 0.962175, 1.53522)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D2"]
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_ns0op")

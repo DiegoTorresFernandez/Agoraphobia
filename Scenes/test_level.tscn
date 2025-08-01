@@ -1,42 +1,49 @@
-[gd_scene load_steps=7 format=3 uid="uid://sky0nl66ewy6"]
+[gd_scene load_steps=11 format=3 uid="uid://sky0nl66ewy6"]
 
 [ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://Scenes/player.tscn" id="1_1c2mv"]
+[ext_resource type="Texture2D" uid="uid://w8vmcxekciyp" path="res://Textures/templategrid_albedo.png" id="1_dtjkg"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ptq8"]
-sky_top_color = Color(0.273873, 0.273873, 0.273873, 1)
-sky_horizon_color = Color(0.296673, 0.296673, 0.296673, 1)
-ground_bottom_color = Color(0, 0, 0, 1)
-ground_horizon_color = Color(0.296673, 0.296673, 0.296673, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dtjkg"]
+sky_top_color = Color(1, 1, 1, 1)
+sky_horizon_color = Color(1.90575, 1.89143, 1.87507, 1)
+ground_bottom_color = Color(0.797601, 0.740344, 0.674878, 1)
+ground_horizon_color = Color(1.90575, 1.89143, 1.87507, 1)
 
-[sub_resource type="Sky" id="Sky_sb12i"]
-sky_material = SubResource("ProceduralSkyMaterial_4ptq8")
+[sub_resource type="Sky" id="Sky_eglq2"]
+sky_material = SubResource("ProceduralSkyMaterial_dtjkg")
 
-[sub_resource type="Environment" id="Environment_gbhdq"]
+[sub_resource type="Environment" id="Environment_rsyfn"]
 background_mode = 2
-sky = SubResource("Sky_sb12i")
-ambient_light_source = 1
-ambient_light_energy = 0.1
+sky = SubResource("Sky_eglq2")
 tonemap_mode = 2
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eglq2"]
+albedo_texture = ExtResource("1_dtjkg")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_y646j"]
+material = SubResource("StandardMaterial3D_eglq2")
 size = Vector2(25, 25)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1c2mv"]
 points = PackedVector3Array(-12.5, 0, -12.5, -12.5, 0, 12.5, 12.5, 0, -12.5, 12.5, 0, 12.5)
 
+[sub_resource type="BoxMesh" id="BoxMesh_dtjkg"]
+size = Vector3(2.45, 4.9, 2.45)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dtjkg"]
+points = PackedVector3Array(-1.225, -2.45, -1.225, -1.225, -2.45, 1.225, -1.225, 2.45, -1.225, 1.225, -2.45, -1.225, 1.225, -2.45, 1.225, -1.225, 2.45, 1.225, 1.225, 2.45, -1.225, 1.225, 2.45, 1.225)
+
 [node name="TestLevel" type="Node3D"]
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
-visible = false
-light_energy = 0.35
-shadow_enabled = true
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_gbhdq")
+environment = SubResource("Environment_rsyfn")
 
 [node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -10, 0, -10)
 mesh = SubResource("PlaneMesh_y646j")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
@@ -45,4 +52,13 @@ mesh = SubResource("PlaneMesh_y646j")
 shape = SubResource("ConvexPolygonShape3D_1c2mv")
 
 [node name="Player" parent="." instance=ExtResource("1_1c2mv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43098, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10915, 1.43098, 0.00839233)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.5, 3.8)
+mesh = SubResource("BoxMesh_dtjkg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_dtjkg")
