@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Agoraphobia"
-run/main_scene="uid://xy4c6gxd8a0s"
+run/main_scene="uid://sky0nl66ewy6"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://Assets/Textures/icon.svg"
+
+[autoload]
+
+GlobalSignal="*res://Scripts/GlobalSignal.gd"
 
 [editor_plugins]
 
