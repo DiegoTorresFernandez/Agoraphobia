@@ -15,13 +15,18 @@ run/main_scene="uid://xy4c6gxd8a0s"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://Assets/Textures/icon.svg"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_landscaper/plugin.cfg")
+
 [file_customization]
 
 folder_colors={
-"res://Assets/": "red",
-"res://Scenes/": "orange",
-"res://Scripts/": "yellow",
-"res://Shaders/": "green"
+"res://Assets/": "orange",
+"res://Scenes/": "yellow",
+"res://Scripts/": "green",
+"res://Shaders/": "teal",
+"res://addons/": "red"
 }
 
 [input]
