@@ -1,4 +1,4 @@
-//#define BILLBOARD_Y
+#define BILLBOARD_Y
 //#define GL_COMPATIBILITY
 
 /* Ok i know directives are annoying but is absolutely needed to change render mode.
