@@ -1,7 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://sky0nl66ewy6"]
+[gd_scene load_steps=7 format=3 uid="uid://sky0nl66ewy6"]
 
 [ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://Scenes/player.tscn" id="1_1c2mv"]
-[ext_resource type="PackedScene" uid="uid://c7vd6kxp7xigp" path="res://Scenes/camera.tscn" id="2_f7g2b"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ptq8"]
 sky_top_color = Color(0.273873, 0.273873, 0.273873, 1)
@@ -47,6 +46,3 @@ shape = SubResource("ConvexPolygonShape3D_1c2mv")
 
 [node name="Player" parent="." instance=ExtResource("1_1c2mv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43098, 0)
-
-[node name="Camera" parent="." instance=ExtResource("2_f7g2b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.93022, 3.89882, 3.43997)

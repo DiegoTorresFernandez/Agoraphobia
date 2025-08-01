@@ -1,9 +1,9 @@
 extends Camera3D
 
 @export var CAM_FOV = 75
-@export var FOV_EFFECT_STRENGTH = 5
-@export var MIN_FOV = 15
-@export var MAX_FOV = 120
+#@export var FOV_EFFECT_STRENGTH = 5
+#@export var MIN_FOV = 15
+#@export var MAX_FOV = 120
 
 
 @onready var player = $"../Player"
@@ -15,5 +15,6 @@ func _process(_delta: float) -> void:
 	
 	#Aim the camera at the player's center of mass
 	self.look_at(player_position)
+	##FOV EFFECT DISABLED FOR NOW
 	#Update the camera's FOV according to the player's distance
-	self.fov = clampf(CAM_FOV - distance_to_player * FOV_EFFECT_STRENGTH, MIN_FOV, MAX_FOV)
+	#self.fov = clampf(CAM_FOV - distance_to_player * FOV_EFFECT_STRENGTH, MIN_FOV, MAX_FOV)

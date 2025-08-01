@@ -3,5 +3,6 @@
 [ext_resource type="Script" uid="uid://cdlvh1cq27icm" path="res://Scripts/camera.gd" id="1_u5kg4"]
 
 [node name="Camera" type="Camera3D"]
+projection = 1
 current = true
 script = ExtResource("1_u5kg4")

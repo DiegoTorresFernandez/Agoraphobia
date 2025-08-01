@@ -6,7 +6,7 @@ extends CharacterBody3D
 @export var MODEL_ROTATION_TOLERANCE = 5 #Measured in degrees
 
 @onready var player_model = $"Player Model"
-@onready var camera = $"../Camera"
+@onready var camera = $Camera3D
 
 var wish_direction := self.global_position + Vector3.FORWARD * 1000
 var MODEL_ROTATION_TIME := 0.0 #The time the model has been rotating
