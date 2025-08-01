@@ -59,14 +59,14 @@ func update_model_rotation(input_vector: Vector3):
 			wish_direction = self.global_position + input_vector
 			MODEL_ROTATION_TIME = 0
 	
-	#find the current and wish rotations of the model
-	var current_rotation = player_model.rotation.y
-	player_model.look_at(wish_direction)
-	var target_rotation = player_model.rotation.y
-	
-	#use linear interpolation to transition between the angles
-	player_model.rotation.y = lerp_angle(current_rotation, target_rotation, MODEL_ROTATION_TIME)
-	
-	#reset rotation time if it's over 1
-	if MODEL_ROTATION_TIME >= 1:
-		MODEL_ROTATION_TIME = 0
+		#find the current and wish rotations of the model
+		var current_y_rotation = player_model.rotation.y
+		player_model.look_at(wish_direction)
+		var target_rotation = player_model.rotation.y
+		
+		#use linear interpolation to transition between the angles
+		player_model.rotation.y = lerp_angle(current_y_rotation, target_rotation, MODEL_ROTATION_TIME)
+		
+		#reset rotation time if it's over 1
+		if MODEL_ROTATION_TIME >= 1:
+			MODEL_ROTATION_TIME = 0
