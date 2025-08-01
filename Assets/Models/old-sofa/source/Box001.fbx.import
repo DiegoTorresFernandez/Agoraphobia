@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d0yw1kgif6x3j"
-path="res://.godot/imported/Box001.fbx-0b72e837d6b797717946689378a8786b.scn"
+path="res://.godot/imported/Box001.fbx-8cd9abc71b15f96a6014cf663e742b89.scn"
 
 [deps]
 
-source_file="res://old-sofa/source/Box001.fbx"
-dest_files=["res://.godot/imported/Box001.fbx-0b72e837d6b797717946689378a8786b.scn"]
+source_file="res://Assets/Models/old-sofa/source/Box001.fbx"
+dest_files=["res://.godot/imported/Box001.fbx-8cd9abc71b15f96a6014cf663e742b89.scn"]
 
 [params]
 

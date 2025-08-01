@@ -8,10 +8,15 @@ extends CharacterBody3D
 @onready var player_model = $"Player Model"
 @onready var camera = $Camera3D
 
-var wish_direction := self.global_position + Vector3.FORWARD * 1000
+var wish_direction: Vector3
 var MODEL_ROTATION_TIME := 0.0 #The time the model has been rotating
 
-func _process(delta: float) -> void:
+
+func _ready() -> void:
+	wish_direction = self.global_position + Vector3.FORWARD * 100
+
+
+func _process(_delta: float) -> void:
 	#Get Player Movement Inputs and Camera's orientation
 	var input_dir = Input.get_vector("LEFT", "RIGHT", "FORWARD", "BACKWARD")
 	var cam_basis = camera.global_transform.basis

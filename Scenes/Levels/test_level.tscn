@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://sky0nl66ewy6"]
 
-[ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://Scenes/player.tscn" id="1_1c2mv"]
-[ext_resource type="Texture2D" uid="uid://w8vmcxekciyp" path="res://Textures/templategrid_albedo.png" id="1_dtjkg"]
+[ext_resource type="Texture2D" uid="uid://w8vmcxekciyp" path="res://Assets/Textures/templategrid_albedo.png" id="1_b07c4"]
+[ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://Scenes/player.tscn" id="2_2ytpj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dtjkg"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -19,7 +19,7 @@ tonemap_mode = 2
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eglq2"]
-albedo_texture = ExtResource("1_dtjkg")
+albedo_texture = ExtResource("1_b07c4")
 uv1_scale = Vector3(0.1, 0.1, 0.1)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -51,7 +51,7 @@ mesh = SubResource("PlaneMesh_y646j")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
 shape = SubResource("ConvexPolygonShape3D_1c2mv")
 
-[node name="Player" parent="." instance=ExtResource("1_1c2mv")]
+[node name="Player" parent="." instance=ExtResource("2_2ytpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10915, 1.43098, 0.00839233)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]

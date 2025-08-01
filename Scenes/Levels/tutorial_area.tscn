@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://xy4c6gxd8a0s"]
 
-[ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://Scenes/player.tscn" id="1_ns0op"]
-[ext_resource type="PackedScene" uid="uid://d0yw1kgif6x3j" path="res://old-sofa/source/Box001.fbx" id="3_vw1vs"]
+[ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://Scenes/player.tscn" id="1_7ech8"]
+[ext_resource type="PackedScene" uid="uid://d0yw1kgif6x3j" path="res://Assets/Models/old-sofa/source/Box001.fbx" id="2_qs54v"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ns0op"]
 size = Vector2(25, 25)
@@ -11,14 +11,14 @@ data = PackedVector3Array(-0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.
 
 [node name="Tutorial Area" type="Node3D"]
 
-[node name="Player" parent="." instance=ExtResource("1_ns0op")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+[node name="Player" parent="." instance=ExtResource("1_7ech8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10259, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.87507, 0, 0, 0, 1, 0, 0, 0, 1.73172, 0, 0, 0)
 mesh = SubResource("PlaneMesh_ns0op")
 
-[node name="Box001" parent="." instance=ExtResource("3_vw1vs")]
+[node name="Box001" parent="." instance=ExtResource("2_qs54v")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -4.08782)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="."]
