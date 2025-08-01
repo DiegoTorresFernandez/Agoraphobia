@@ -5,8 +5,8 @@
 [ext_resource type="Shader" uid="uid://cgv88hx4jxbpx" path="res://Shaders/outlinewobble.gdshader" id="2_cvnsp"]
 [ext_resource type="Script" uid="uid://cw1nt7co8hj8p" path="res://Scripts/dark_shader.gd" id="2_vgqql"]
 [ext_resource type="AudioStream" uid="uid://ba014023fff3l" path="res://Assets/Audio/shadow_in.mp3" id="4_f1ek2"]
-[ext_resource type="Shader" uid="uid://bj20v2hyaoepu" path="res://Scenes/fire_shader.gdshader" id="4_fkybt"]
-[ext_resource type="Script" uid="uid://cen8vtitu0kkm" path="res://Scenes/fire_shader.gd" id="4_x3wgy"]
+[ext_resource type="Shader" uid="uid://bj20v2hyaoepu" path="res://Shaders/fire_shader.gdshader" id="4_fkybt"]
+[ext_resource type="Script" uid="uid://cen8vtitu0kkm" path="res://Scripts/fire_shader.gd" id="4_x3wgy"]
 [ext_resource type="AudioStream" uid="uid://dbbyr8l7q45q" path="res://Assets/Audio/initial_burn.mp3" id="6_8erm5"]
 [ext_resource type="AudioStream" uid="uid://drt41sa5iyt6g" path="res://Assets/Audio/burning.mp3" id="7_f1ek2"]
 
@@ -42,7 +42,7 @@ shader_parameter/effect_color = Color(0.196078, 0.196078, 0.196078, 1)
 
 [sub_resource type="Animation" id="Animation_vgqql"]
 resource_name = "Fade In"
-length = 0.5
+length = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -50,10 +50,10 @@ tracks/0/path = NodePath("Dim:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.490196)]
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.294118)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -62,7 +62,7 @@ tracks/1/path = NodePath("Fire:material:shader_parameter/radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.75]
@@ -101,7 +101,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_x3wgy"]
@@ -117,7 +117,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 0.490196), Color(0, 0, 0, 0)]
+"values": [Color(0, 0, 0, 0.294118), Color(0, 0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -165,7 +165,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [true, false]
+"values": [false, false]
 }
 
 [sub_resource type="Animation" id="Animation_3smsa"]
@@ -533,7 +533,7 @@ libraries = {
 
 [node name="Shadow Enter" type="AudioStreamPlayer" parent="Camera3D/Dark Shader"]
 stream = ExtResource("4_f1ek2")
-volume_db = -5.0
+volume_db = -10.0
 
 [node name="Fire Shader" type="CanvasLayer" parent="Camera3D"]
 script = ExtResource("4_x3wgy")

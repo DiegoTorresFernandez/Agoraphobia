@@ -6,7 +6,7 @@
 [ext_resource type="Material" uid="uid://ddon7eg8wldf7" path="res://landscaper/terrain_material.res" id="4_k8g1k"]
 [ext_resource type="ArrayMesh" uid="uid://pcj3qqu28ff2" path="res://landscaper/terrain_mesh.res" id="5_x4x4f"]
 [ext_resource type="QuadMesh" uid="uid://beiu8478j627d" path="res://landscaper/grass_mesh.res" id="6_l7ek2"]
-[ext_resource type="PackedScene" uid="uid://704elw6jyfp" path="res://Scenes/test_shadow.tscn" id="7_x4x4f"]
+[ext_resource type="PackedScene" uid="uid://704elw6jyfp" path="res://Scenes/shadow.tscn" id="7_x4x4f"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dtjkg"]
 sky_top_color = Color(1, 1, 1, 1)
