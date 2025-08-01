@@ -1,9 +1,10 @@
-[gd_scene load_steps=31 format=3 uid="uid://bcmvbkp0de60r"]
+[gd_scene load_steps=32 format=3 uid="uid://bcmvbkp0de60r"]
 
 [ext_resource type="Script" uid="uid://6ekvr8lnprlc" path="res://Scripts/player_movement.gd" id="1_4flbx"]
 [ext_resource type="Shader" uid="uid://dvd64xxjeiktx" path="res://Shaders/dark.gdshader" id="2_6t5aa"]
 [ext_resource type="Shader" uid="uid://cgv88hx4jxbpx" path="res://Shaders/outlinewobble.gdshader" id="2_cvnsp"]
 [ext_resource type="Script" uid="uid://cw1nt7co8hj8p" path="res://Scripts/dark_shader.gd" id="2_vgqql"]
+[ext_resource type="AudioStream" uid="uid://ba014023fff3l" path="res://Assets/Audio/shadow_in.mp3" id="4_f1ek2"]
 [ext_resource type="Shader" uid="uid://bj20v2hyaoepu" path="res://Scenes/fire_shader.gdshader" id="4_fkybt"]
 [ext_resource type="Script" uid="uid://cen8vtitu0kkm" path="res://Scenes/fire_shader.gd" id="4_x3wgy"]
 [ext_resource type="AudioStream" uid="uid://dbbyr8l7q45q" path="res://Assets/Audio/initial_burn.mp3" id="6_8erm5"]
@@ -52,7 +53,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.294118)]
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.490196)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -116,7 +117,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 0.294118), Color(0, 0, 0, 0)]
+"values": [Color(0, 0, 0, 0.490196), Color(0, 0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -290,8 +291,8 @@ noise = SubResource("FastNoiseLite_fkybt")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fkybt"]
 shader = ExtResource("4_fkybt")
 shader_parameter/noise_tex = SubResource("NoiseTexture2D_x3wgy")
-shader_parameter/root_color = Color(1, 0.75, 0.3, 1)
-shader_parameter/tip_color = Color(1, 0.03, 0.001, 1)
+shader_parameter/root_color = Color(0.43134, 0.43134, 0.43134, 1)
+shader_parameter/tip_color = Color(0.654232, 0.654232, 0.654232, 1)
 shader_parameter/poster_color = 6.0
 shader_parameter/fire_alpha = 1.0
 shader_parameter/fire_speed = Vector2(0.015, 0.5)
@@ -529,6 +530,10 @@ grow_vertical = 2
 libraries = {
 &"": SubResource("AnimationLibrary_3smsa")
 }
+
+[node name="Shadow Enter" type="AudioStreamPlayer" parent="Camera3D/Dark Shader"]
+stream = ExtResource("4_f1ek2")
+volume_db = -5.0
 
 [node name="Fire Shader" type="CanvasLayer" parent="Camera3D"]
 script = ExtResource("4_x3wgy")

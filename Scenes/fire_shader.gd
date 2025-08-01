@@ -1,6 +1,10 @@
 extends CanvasLayer
 
+@export var TIME_TO_BURN := 3
+
 @onready var animations = $Fade
+
+var shadow_entered := false
 
 func _ready() -> void:
 	GlobalSignal.connect("entered_shadow", on_shadow_entered)
@@ -8,15 +12,22 @@ func _ready() -> void:
 	animations.play("Hide All")
 
 func on_shadow_entered():
+	shadow_entered = true
 	if self.visible:
 		print("FADING OUT")
-		animations.play("Fade Out")
 		$"Initial Burn".stop()
 		$"Cont Burn".stop()
+		animations.play("Fade Out")
 
 func on_shadow_exited():
-	print("FADING IN")
-	animations.play("Fade In")
-	$"Initial Burn".play()
-	await $"Initial Burn".finished
-	$"Cont Burn".play()
+	shadow_entered = false
+	await wait(TIME_TO_BURN)
+	if not shadow_entered:
+		print("FADING IN")
+		$"Initial Burn".play()
+		animations.play("Fade In")
+		await $"Initial Burn".finished
+		$"Cont Burn".play()
+
+func wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
