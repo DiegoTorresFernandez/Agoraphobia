@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://704elw6jyfp"]
 
-[ext_resource type="Script" uid="uid://c4s0kpgx8cyg7" path="res://Scripts/shadow.gd" id="1_clnfo"]
+[ext_resource type="Script" uid="uid://d0ymaou5utnth" path="res://Scripts/shadow.gd" id="1_clnfo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0vc0e"]
 transparency = 1
@@ -15,7 +15,7 @@ material = SubResource("StandardMaterial3D_0vc0e")
 [node name="Shadow" type="Node3D"]
 script = ExtResource("1_clnfo")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_clnfo")
 
 [node name="Area3D" type="Area3D" parent="."]

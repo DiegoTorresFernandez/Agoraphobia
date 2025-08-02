@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bgueuux2qjns8"]
+
+[ext_resource type="PackedScene" uid="uid://704elw6jyfp" path="res://Scenes/shadow.tscn" id="1_vup3q"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5quhe"]
+size = Vector3(3, 5, 3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1nlbu"]
+points = PackedVector3Array(-1.5, -2.5, -1.5, -1.5, -2.5, 1.5, -1.5, 2.5, -1.5, 1.5, -2.5, -1.5, 1.5, -2.5, 1.5, -1.5, 2.5, 1.5, 1.5, 2.5, -1.5, 1.5, 2.5, 1.5)
+
+[node name="Pillar With Shadow" type="Node3D"]
+
+[node name="Pillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.36557e-08, 0, 1, 0, 1, 0, -1, 0, -4.36557e-08, 0, 2.49973, -0.0151772)
+mesh = SubResource("BoxMesh_5quhe")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Pillar"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_1nlbu")
+
+[node name="Shadow" parent="." instance=ExtResource("1_vup3q")]
+transform = Transform3D(-0.00139722, 0.00679821, 2.99, -2.80913, 5.56015, -0.00250691, -2.64655, -5.90172, 0.00108236, -0.000366211, 0.813615, 3.11234)

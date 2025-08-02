@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cyiokpkq6yaec"]
+
+[ext_resource type="Script" uid="uid://d0ymaou5utnth" path="res://Scripts/shadow.gd" id="1_kf85f"]
+[ext_resource type="Material" uid="uid://05s7hcdi1ne7" path="res://Assets/Materials/shadowmaterial.tres" id="2_3ocjb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_clnfo"]
+size = Vector3(4.26813, 2.44763, 7.48544)
+
+[node name="CSG Shadow" type="Node3D"]
+script = ExtResource("1_kf85f")
+
+[node name="Mesh" type="CSGBox3D" parent="."]
+material = ExtResource("2_3ocjb")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_clnfo")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
