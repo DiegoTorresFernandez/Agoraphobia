@@ -49,9 +49,13 @@ func update_model_rotation(input_vector: Vector3):
 		var current_rotation = player_model.rotation
 		
 		#get new and old wish rotations (in radians)
-		player_model.look_at(wish_direction)
+		if not player_model.global_position.is_equal_approx(wish_direction):
+			player_model.look_at(wish_direction)
 		var old_wish_rotation = player_model.rotation
-		player_model.look_at(self.global_position + input_vector)
+		
+		var new_target = self.global_position + input_vector
+		if not player_model.global_position.is_equal_approx(new_target):
+			player_model.look_at(new_target)
 		var new_wish_rotation = player_model.rotation
 		
 		#reset the model's rotation
@@ -66,7 +70,8 @@ func update_model_rotation(input_vector: Vector3):
 	
 		#find the current and wish rotations of the model
 		var current_y_rotation = player_model.rotation.y
-		player_model.look_at(wish_direction)
+		if not player_model.global_position.is_equal_approx(wish_direction):
+			player_model.look_at(wish_direction)
 		var target_rotation = player_model.rotation.y
 		
 		#use linear interpolation to transition between the angles

@@ -22,7 +22,7 @@ func on_shadow_entered():
 func on_shadow_exited():
 	shadow_entered = false
 	await wait(TIME_TO_BURN)
-	if not shadow_entered:
+	if not shadow_entered and not $Fire.visible:
 		print("FADING IN")
 		$"Initial Burn".play()
 		animations.play("Fade In")
