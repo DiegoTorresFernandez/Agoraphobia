@@ -33,8 +33,10 @@ func _process(_delta: float) -> void:
 	#Calculate the according vector
 	var input_vector = (right * input_dir.x + forward * input_dir.y)
 	
-	#Apply velocity (Rigid as of now // use += instead for more realistic movement)
-	self.velocity = input_vector.normalized() * MOVEMENT_SPEED
+	if not CLIMBING:
+		#Apply velocity (Rigid as of now // use += instead for more realistic movement)
+		self.velocity = input_vector.normalized() * MOVEMENT_SPEED
+	
 	#Update the playermodel rotation
 	update_model_rotation(input_vector)
 	
