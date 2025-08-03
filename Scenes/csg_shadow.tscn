@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://cyiokpkq6yaec"]
+[gd_scene load_steps=4 format=3 uid="uid://dhiv7t4hg0tm6"]
 
 [ext_resource type="Script" uid="uid://d0ymaou5utnth" path="res://Scripts/shadow.gd" id="1_kf85f"]
 [ext_resource type="Material" uid="uid://05s7hcdi1ne7" path="res://Assets/Materials/shadowmaterial.tres" id="2_3ocjb"]

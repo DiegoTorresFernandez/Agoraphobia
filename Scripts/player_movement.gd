@@ -10,6 +10,8 @@ extends CharacterBody3D
 
 var wish_direction: Vector3
 var MODEL_ROTATION_TIME := 0.0 #The time the model has been rotating
+var CLIMBING := false
+var IN_CLIMB_ZONE := false
 
 
 func _ready() -> void:
