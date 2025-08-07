@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://dyioks13ru1lm"]
+
+[ext_resource type="Texture2D" uid="uid://bpqd3bfk7tqa0" path="res://Assets/Textures/icon.svg" id="1_dnoss"]
+[ext_resource type="Script" uid="uid://uc6jd6othl41" path="res://climb_pillar.gd" id="1_fc1hh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fc1hh"]
+size = Vector3(3, 5, 3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wjwd8"]
+points = PackedVector3Array(-1.5, -2.5, -1.5, -1.5, -2.5, 1.5, -1.5, 2.5, -1.5, 1.5, -2.5, -1.5, 1.5, -2.5, 1.5, -1.5, 2.5, 1.5, 1.5, 2.5, -1.5, 1.5, 2.5, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s0t55"]
+albedo_texture = ExtResource("1_dnoss")
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mpr11"]
+material = SubResource("StandardMaterial3D_s0t55")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ffj6"]
+size = Vector3(3, 5.00195, 0.5)
+
+[node name="Climb Pillar" type="Node3D"]
+script = ExtResource("1_fc1hh")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.36557e-08, 0, 1, 0, 1, 0, -1, 0, -4.36557e-08, 0, 2.49973, -0.0151772)
+mesh = SubResource("BoxMesh_fc1hh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Mesh"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_wjwd8")
+
+[node name="Climb Hold" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 1.49723, -0.997192, 0.497756)
+mesh = SubResource("CapsuleMesh_mpr11")
+
+[node name="Climb Hold2" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 1.49723, 1.00126, -0.505186)
+mesh = SubResource("CapsuleMesh_mpr11")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3.02862)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.00098, 1.26098)
+shape = SubResource("BoxShape3D_7ffj6")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

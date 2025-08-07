@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://sky0nl66ewy6"]
+[gd_scene load_steps=11 format=3 uid="uid://sky0nl66ewy6"]
 
 [ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://Scenes/player.tscn" id="2_2ytpj"]
 [ext_resource type="PackedScene" uid="uid://bgueuux2qjns8" path="res://Scenes/Level Prefabs/pillar.tscn" id="2_b07c4"]
 [ext_resource type="Texture2D" uid="uid://w8vmcxekciyp" path="res://Assets/Textures/templategrid_albedo.png" id="2_db73o"]
+[ext_resource type="PackedScene" uid="uid://dyioks13ru1lm" path="res://climb_pillar.tscn" id="4_db73o"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dtjkg"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -27,6 +28,9 @@ uv1_triplanar = true
 material = SubResource("StandardMaterial3D_npfmg")
 size = Vector2(50, 50)
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_npfmg"]
+points = PackedVector3Array(-25, 0, -25, -25, 0, 25, 25, 0, -25, 25, 0, 25)
+
 [node name="TestLevel" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -45,11 +49,19 @@ sky_mode = 1
 [node name="Floor" type="MeshInstance3D" parent="."]
 mesh = SubResource("PlaneMesh_b07c4")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_npfmg")
+
 [node name="Pillar" parent="." instance=ExtResource("2_b07c4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -10)
 
 [node name="Pillar2" parent="." instance=ExtResource("2_b07c4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 10.9162)
 
 [node name="Pillar3" parent="." instance=ExtResource("2_b07c4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 5)
+
+[node name="Climb Pillar" parent="." instance=ExtResource("4_db73o")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -5.5347, 0, 0)
