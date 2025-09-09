@@ -67,12 +67,12 @@ func _process(delta: float) -> void:
 ##This function runs every frame. Absolutely disgusting!!!
 ##Maybe make it check for a change in the player's inputs
 ##and update rotation from there?
-func update_model_rotation(input_vector: Vector3):
+func update_model_rotation(passed_input_vector: Vector3):
 	
 	MODEL_ROTATION_TIME += get_process_delta_time() * MODEL_ROTATION_SPEED
 	
 	#if there is an input
-	if input_vector.length() > 0:
+	if passed_input_vector.length() > 0:
 		
 		#store current rotation
 		var current_rotation = player_model.rotation

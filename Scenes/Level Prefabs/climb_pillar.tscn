@@ -7,8 +7,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_fc1hh"]
 size = Vector3(3, 5, 3)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wjwd8"]
-points = PackedVector3Array(-1.5, -2.5, -1.5, -1.5, -2.5, 1.5, -1.5, 2.5, -1.5, 1.5, -2.5, -1.5, 1.5, -2.5, 1.5, -1.5, 2.5, 1.5, 1.5, 2.5, -1.5, 1.5, 2.5, 1.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_wimg1"]
+size = Vector3(3, 5, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s0t55"]
 albedo_texture = ExtResource("1_dnoss")
@@ -32,7 +32,7 @@ mesh = SubResource("BoxMesh_fc1hh")
 [node name="StaticBody3D" type="StaticBody3D" parent="Mesh"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh/StaticBody3D"]
-shape = SubResource("ConvexPolygonShape3D_wjwd8")
+shape = SubResource("BoxShape3D_wimg1")
 
 [node name="Climb Hold" type="MeshInstance3D" parent="Mesh"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 1.49723, -0.997192, 0.497756)

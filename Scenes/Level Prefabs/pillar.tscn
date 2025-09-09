@@ -5,8 +5,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_5quhe"]
 size = Vector3(3, 5, 3)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1nlbu"]
-points = PackedVector3Array(-1.5, -2.5, -1.5, -1.5, -2.5, 1.5, -1.5, 2.5, -1.5, 1.5, -2.5, -1.5, 1.5, -2.5, 1.5, -1.5, 2.5, 1.5, 1.5, 2.5, -1.5, 1.5, 2.5, 1.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_js0hu"]
+size = Vector3(3, 5, 3)
 
 [node name="Pillar" type="Node3D"]
 
@@ -17,6 +17,6 @@ mesh = SubResource("BoxMesh_5quhe")
 [node name="StaticBody3D" type="StaticBody3D" parent="Mesh"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh/StaticBody3D"]
-shape = SubResource("ConvexPolygonShape3D_1nlbu")
+shape = SubResource("BoxShape3D_js0hu")
 
 [node name="Shadow Area" parent="." instance=ExtResource("2_impr6")]
