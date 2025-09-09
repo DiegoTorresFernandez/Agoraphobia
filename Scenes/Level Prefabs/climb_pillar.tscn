@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://dyioks13ru1lm"]
+[gd_scene load_steps=9 format=3 uid="uid://dyioks13ru1lm"]
 
 [ext_resource type="Texture2D" uid="uid://bpqd3bfk7tqa0" path="res://Assets/Textures/icon.svg" id="1_dnoss"]
-[ext_resource type="Script" uid="uid://uc6jd6othl41" path="res://climb_pillar.gd" id="1_fc1hh"]
+[ext_resource type="Script" uid="uid://uc6jd6othl41" path="res://Scripts/climb_pillar.gd" id="1_fc1hh"]
+[ext_resource type="PackedScene" uid="uid://u4komtusx8lc" path="res://Scenes/shadow_area.tscn" id="3_wimg1"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_fc1hh"]
 size = Vector3(3, 5, 3)
@@ -41,12 +42,15 @@ mesh = SubResource("CapsuleMesh_mpr11")
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 1.49723, 1.00126, -0.505186)
 mesh = SubResource("CapsuleMesh_mpr11")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Climb Area" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3.02862)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Climb Area"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.00098, 1.26098)
 shape = SubResource("BoxShape3D_7ffj6")
 
-[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
-[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[node name="Shadow Area" parent="." instance=ExtResource("3_wimg1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+
+[connection signal="body_entered" from="Climb Area" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Climb Area" to="." method="_on_area_3d_body_exited"]

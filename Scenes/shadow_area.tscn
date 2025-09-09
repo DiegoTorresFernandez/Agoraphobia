@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://u4komtusx8lc"]
+
+[ext_resource type="Script" uid="uid://n2px6klorogy" path="res://Scripts/shadow_area.gd" id="1_6c12s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ne07y"]
+size = Vector3(3, 2.5, 3)
+
+[node name="Shadow Area" type="Node3D"]
+script = ExtResource("1_6c12s")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_ne07y")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

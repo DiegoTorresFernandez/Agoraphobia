@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://bgueuux2qjns8"]
+[gd_scene load_steps=4 format=3 uid="uid://bgueuux2qjns8"]
 
-[ext_resource type="Script" uid="uid://dbc2rguxb8cqn" path="res://Scripts/shadow_area_logic.gd" id="1_js0hu"]
+[ext_resource type="PackedScene" uid="uid://u4komtusx8lc" path="res://Scenes/shadow_area.tscn" id="2_impr6"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_5quhe"]
 size = Vector3(3, 5, 3)
@@ -8,11 +8,7 @@ size = Vector3(3, 5, 3)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1nlbu"]
 points = PackedVector3Array(-1.5, -2.5, -1.5, -1.5, -2.5, 1.5, -1.5, 2.5, -1.5, 1.5, -2.5, -1.5, 1.5, -2.5, 1.5, -1.5, 2.5, 1.5, 1.5, 2.5, -1.5, 1.5, 2.5, 1.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_2d1ab"]
-size = Vector3(3, 2.5, 3)
-
 [node name="Pillar" type="Node3D"]
-script = ExtResource("1_js0hu")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.36557e-08, 0, 1, 0, 1, 0, -1, 0, -4.36557e-08, 0, 2.49973, -0.0151772)
@@ -23,9 +19,4 @@ mesh = SubResource("BoxMesh_5quhe")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh/StaticBody3D"]
 shape = SubResource("ConvexPolygonShape3D_1nlbu")
 
-[node name="Area3D" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-shape = SubResource("BoxShape3D_2d1ab")
+[node name="Shadow Area" parent="." instance=ExtResource("2_impr6")]

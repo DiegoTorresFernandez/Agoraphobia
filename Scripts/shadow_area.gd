@@ -9,7 +9,7 @@ extends Node3D
 ##Smooth sailing so far!
 @onready var area = $Area3D
 @onready var collision = $Area3D/CollisionShape3D
-@onready var sun = $"../Sun"
+@onready var sun = $"../../Sun"
 
 #The original X and Y transforms of the collision shape.
 #X should pretty much always be 0
@@ -18,7 +18,6 @@ const y_position := 0.75
 
 
 func _ready() -> void:
-	
 	#Match Y rotation to sun
 	area.rotation.y = sun.rotation.y
 	
@@ -29,3 +28,11 @@ func _ready() -> void:
 	##Dont you dare ask why I'm using the number 3. I don't know.
 	var z_position = -0.5 * (collision.shape.size.z - 3)
 	collision.transform.origin = Vector3(x_position,y_position,z_position)
+
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	GlobalSignal.emit_signal("entered_shadow")
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	GlobalSignal.emit_signal("exited_shadow")

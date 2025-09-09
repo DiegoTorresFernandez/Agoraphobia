@@ -6,6 +6,10 @@ extends CharacterBody3D
 @export var GRAVITY_STRENGTH := 7
 @export var MODEL_ROTATION_SPEED := 1 #Seconds it will take to rotate
 @export var MODEL_ROTATION_TOLERANCE = 45 #Measured in degrees
+@export var HEALTH_LOSS_COEFFICIENT = 1
+@export var HEALTH_GAIN_COEFFICIENT = 2 #this means it will gain twice as fast
+
+@export var MAX_HEALTH = 10 #Measured in seconds
 
 @onready var player_model = $"Player Model"
 @onready var camera = $Camera3D
@@ -15,13 +19,24 @@ var input_vector: Vector3
 var MODEL_ROTATION_TIME := 0.0 #The time the model has been rotating
 var CLIMBING := false
 var IN_CLIMB_ZONE := false
-
+var IN_SHADOW = true;
+var current_health = MAX_HEALTH
 
 func _ready() -> void:
 	wish_direction = self.global_position + Vector3.FORWARD * 100
 	GlobalSignal.connect("updatePlayerClimbZone", update_in_climb_zone)
+	GlobalSignal.connect("entered_shadow", entered_shadow)
+	GlobalSignal.connect("exited_shadow", exited_shadow)
+
+func entered_shadow():
+	IN_SHADOW = true
+	
+func exited_shadow():
+	IN_SHADOW = false
 
 func _process(delta: float) -> void:
+	handle_health(delta)
+	
 	#Get Player Movement Inputs and Camera's orientation
 	var input_dir = Input.get_vector("LEFT", "RIGHT", "FORWARD", "BACKWARD")
 	var cam_basis = camera.global_transform.basis
@@ -119,3 +134,14 @@ func handle_climb(delta: float):
 		self.velocity.y = CLIMB_SPEED * delta
 	elif CLIMBING:
 		CLIMBING = false
+
+func handle_health(delta: float):
+	if IN_SHADOW:
+		var health_gained = delta * HEALTH_GAIN_COEFFICIENT
+		current_health = clampf(current_health+health_gained,0,MAX_HEALTH)
+	else:
+		var health_lost = delta * HEALTH_LOSS_COEFFICIENT
+		current_health = clampf(current_health-health_lost,0,MAX_HEALTH)
+	
+	#update health bar
+	$SubViewport/ProgressBar.value = current_health

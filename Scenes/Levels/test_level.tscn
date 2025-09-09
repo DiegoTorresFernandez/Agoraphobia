@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bcmvbkp0de60r" path="res://Scenes/player.tscn" id="2_2ytpj"]
 [ext_resource type="PackedScene" uid="uid://bgueuux2qjns8" path="res://Scenes/Level Prefabs/pillar.tscn" id="2_b07c4"]
 [ext_resource type="Texture2D" uid="uid://w8vmcxekciyp" path="res://Assets/Textures/templategrid_albedo.png" id="2_db73o"]
-[ext_resource type="PackedScene" uid="uid://dyioks13ru1lm" path="res://climb_pillar.tscn" id="4_db73o"]
+[ext_resource type="PackedScene" uid="uid://dyioks13ru1lm" path="res://Scenes/Level Prefabs/climb_pillar.tscn" id="4_db73o"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dtjkg"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -37,10 +37,10 @@ points = PackedVector3Array(-25, 0, -25, -25, 0, 25, 25, 0, -25, 25, 0, 25)
 environment = SubResource("Environment_rsyfn")
 
 [node name="Player" parent="." instance=ExtResource("2_2ytpj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10915, 1.06303, 0.00839996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.94937, 1.06303, 4.16589)
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.965925, -0.12941, 0.224145, 8.1686e-09, 0.866026, 0.5, -0.25882, 0.482962, -0.836516, 0, 10, 0)
+transform = Transform3D(-0.965925, -0.12941, 0.224145, 8.1686e-09, 0.866026, 0.499999, -0.25882, 0.482962, -0.836517, 0, 10, 0)
 light_energy = 5.0
 light_indirect_energy = 10.0
 shadow_enabled = true
