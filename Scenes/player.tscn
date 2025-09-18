@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://cen8vtitu0kkm" path="res://Scripts/fire_shader.gd" id="4_x3wgy"]
 [ext_resource type="AudioStream" uid="uid://dbbyr8l7q45q" path="res://Assets/Audio/initial_burn.mp3" id="6_8erm5"]
 [ext_resource type="AudioStream" uid="uid://drt41sa5iyt6g" path="res://Assets/Audio/burning.mp3" id="7_f1ek2"]
-[ext_resource type="Texture2D" uid="uid://bpqd3bfk7tqa0" path="res://Assets/Textures/icon.svg" id="10_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://co0xmqcq1h0oe" path="res://Assets/Textures/ring.png" id="10_tx1dd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh265"]
 albedo_color = Color(0, 0, 0, 1)
@@ -474,6 +474,8 @@ material = SubResource("ShaderMaterial_cvnsp")
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_4flbx")
+MOVEMENT_SPEED = 500
+CLIMB_SPEED = 350
 
 [node name="Player Model" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_4flbx")
@@ -502,7 +504,7 @@ light_color = Color(0.470076, 0.470076, 0.470076, 1)
 light_energy = 0.25
 
 [node name="Health Bar" type="Sprite3D" parent="Player Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4702, 0)
 billboard = 1
 texture = SubResource("ViewportTexture_pu2lt")
 
@@ -575,13 +577,14 @@ mesh = SubResource("CapsuleMesh_6t5aa")
 
 [node name="SubViewport" type="SubViewport" parent="."]
 transparent_bg = true
-size = Vector2i(128, 128)
+size = Vector2i(64, 64)
 
 [node name="ProgressBar" type="TextureProgressBar" parent="SubViewport"]
-offset_right = 128.0
-offset_bottom = 128.0
+offset_right = 500.0
+offset_bottom = 500.0
 max_value = 10.0
 step = 0.1
 value = 10.0
 fill_mode = 4
 texture_progress = ExtResource("10_tx1dd")
+tint_progress = Color(0.834614, 0.834614, 0.834614, 1)

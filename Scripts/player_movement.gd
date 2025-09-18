@@ -7,7 +7,7 @@ extends CharacterBody3D
 @export var MODEL_ROTATION_SPEED := 1 #Seconds it will take to rotate
 @export var MODEL_ROTATION_TOLERANCE = 45 #Measured in degrees
 @export var HEALTH_LOSS_COEFFICIENT = 1
-@export var HEALTH_GAIN_COEFFICIENT = 2 #this means it will gain twice as fast
+@export var HEALTH_GAIN_COEFFICIENT = 2 #this means it will come back twice as fast
 
 @export var MAX_HEALTH = 10 #Measured in seconds
 
@@ -24,6 +24,7 @@ var current_health = MAX_HEALTH
 
 func _ready() -> void:
 	wish_direction = self.global_position + Vector3.FORWARD * 100
+	$SubViewport/ProgressBar.max_value = MAX_HEALTH
 	GlobalSignal.connect("updatePlayerClimbZone", update_in_climb_zone)
 	GlobalSignal.connect("entered_shadow", entered_shadow)
 	GlobalSignal.connect("exited_shadow", exited_shadow)
